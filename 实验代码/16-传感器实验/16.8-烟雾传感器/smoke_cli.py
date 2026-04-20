@@ -21,15 +21,21 @@ def main():
     GPIO.setup(args.channel, GPIO.IN, pull_up_down=GPIO.PUD_DOWN)
 
     active_value = 1 if args.active_high else 0
-    print("烟雾传感器实验启动：GPIO%d，%s表示报警" % (args.channel, "高电平" if active_value else "低电平"))
+    print("烟雾传感器实验启动")
+    print("信号引脚：BCM GPIO%d" % args.channel)
+    print("报警条件：GPIO%d=%d" % (args.channel, active_value))
+    print("按 Ctrl+C 停止实验")
 
     last_state = None
     try:
         while True:
             value = GPIO.input(args.channel)
-            state = "检测到烟雾" if value == active_value else "传感器检测中"
+            is_alarm = value == active_value
+            state = "检测到烟雾" if is_alarm else "传感器检测中"
             if value != last_state:
-                print("%s: GPIO%d=%d" % (state, args.channel, value))
+                print("-" * 28)
+                print("当前电平：GPIO%d=%d" % (args.channel, value))
+                print("状态：%s" % state)
                 last_state = value
             time.sleep(args.interval)
     except KeyboardInterrupt:

@@ -10,21 +10,30 @@
 
 ## 当前接线
 
-当前传感器接在扩展板 `S02` 接口。
+按课程实验步骤复核后，超声波传感器应接在扩展板 `S01` 接口。
 
-`S02` 不对应 BCM `GPIO2/GPIO3`，而是使用：
+课程资料里的执行文件名曾写成 `S11-红外避障传感器-27-sensor.py`，这是文档/文件名混淆；接线以超声波实验步骤为准。
 
+旧脚本 `S1-超声波测距.py` 对应的就是课程里 `S01` 方案。当前维护目录里保留了一个历史命名为 `ultrasonic_s02_cli.py` 的命令行脚本，但文档口径统一按 `S01` 说明。
+
+`S01` 对应旧脚本常用映射：
+
+- `SDA`：BCM `GPIO2`，物理针脚 `3`
+- `SCL`：BCM `GPIO3`，物理针脚 `5`
 - `+5V`：接超声波模块 `VCC`
-- `IO7`：BCM `GPIO4`，物理针脚 `7`，接超声波模块 `ECHO`
-- `IO0`：BCM `GPIO17`，物理针脚 `11`，接超声波模块 `TRIG`
 - `GND`：接超声波模块 `GND`
 
-当前脚本默认映射：
+若按旧脚本 `S1-超声波测距.py` 的约定运行，可使用：
+
+- `TRIG = GPIO3`
+- `ECHO = GPIO2`
+
+当前目录里的 `ultrasonic_s02_cli.py` 仍然使用另一组引脚：
 
 - `TRIG = GPIO17`，扩展板丝印 `IO0`
 - `ECHO = GPIO4`，扩展板丝印 `IO7`
 
-注意：原 `S1-超声波测距.py` 使用的是 `GPIO2/GPIO3`，适合课程里接 `S01` 的版本；现在传感器插在 `S02`，不要用那组默认引脚。
+如果继续维护这个脚本，需要先把它调整到与 `S01` 接线一致，或在运行时显式指定 `--trig 3 --echo 2` 并确认代码兼容。
 
 ## 启动实验
 
@@ -40,15 +49,15 @@ ssh pi-raspi-course
 
 ```bash
 cd '/home/pi/raspi-course/实验代码/16-传感器实验/16.9-超声波传感器'
-python3 ultrasonic_s02_cli.py
+python3 ultrasonic_s02_cli.py --trig 3 --echo 2
 ```
 
-如果树莓派上还没有同步这个新实验目录，可以先在旧课程目录中参考 `Downloads/超声波测距by IO.py` 的引脚映射，或者把本目录同步到树莓派后再运行。
+如果树莓派上还没有同步这个新实验目录，可以直接先参考旧课程目录中的 `S1-超声波测距.py`。
 
 临时指定引脚启动：
 
 ```bash
-python3 ultrasonic_s02_cli.py --trig 17 --echo 4
+python3 ultrasonic_s02_cli.py --trig 3 --echo 2
 ```
 
 停止实验：
@@ -64,7 +73,7 @@ Ctrl+C
 成功时会连续输出类似：
 
 ```text
-S02 超声波测距启动：TRIG=GPIO17, ECHO=GPIO4
+超声波测距启动：TRIG=GPIO3, ECHO=GPIO2
 探测距离: 98.7 cm
 探测距离: 101.5 cm
 探测距离: 100.2 cm
@@ -78,8 +87,8 @@ S02 超声波测距启动：TRIG=GPIO17, ECHO=GPIO4
 
 优先检查：
 
-- 传感器是否确实插在 `S02`
-- 插头方向是否对应 `+5V / IO7 / IO0 / GND`
+- 传感器是否确实插在 `S01`
+- 是否按 `GPIO3` 作为 `TRIG`、`GPIO2` 作为 `ECHO`
 - `TRIG` 和 `ECHO` 是否接反
 - 障碍物是否在大约 `2-400 cm` 范围内
 - 超声波模块是否供电正常
