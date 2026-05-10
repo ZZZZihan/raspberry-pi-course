@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=光控红绿 LED 实验
+Comment=开机显示光敏控制红绿 LED 综合实验界面
+Exec=/home/pi/raspberry-pi-course/实验代码/18-综合实验/18.3-声控红绿LED灯/start_light_led_experiment.sh
+Terminal=false
+X-GNOME-Autostart-enabled=true

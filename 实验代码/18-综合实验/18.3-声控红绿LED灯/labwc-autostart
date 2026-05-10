@@ -1,0 +1,2 @@
+# Start the light-controlled red/green LED experiment on Raspberry Pi OS labwc desktop.
+/home/pi/raspberry-pi-course/实验代码/18-综合实验/18.3-声控红绿LED灯/start_light_led_experiment.sh &
